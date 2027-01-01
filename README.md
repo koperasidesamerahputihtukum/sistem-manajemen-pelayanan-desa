@@ -38,9 +38,7 @@ Pages Functions berada di folder `functions/` dan otomatis dipublikasikan bersam
 2. Buat database, misalnya `sip-desa-db`.
 3. Buka Pages project → **Settings → Functions → D1 database bindings**.
 4. Tambahkan binding dengan variable name **DB** dan pilih database yang baru dibuat.
-5. Jalankan migration dari root repository:
-   `npx wrangler d1 migrations apply sip-desa-db --remote`
-   Jika belum menggunakan direktori migrations bawaan Wrangler, jalankan SQL di `migrations/0001_initial_schema.sql` melalui D1 Console.
+5. D1 Console hanya menerima SQL, bukan perintah terminal `npx`. Jalankan isi file `migrations/0002_service_tables.sql` di D1 Console untuk menambahkan tabel pelayanan, pengajuan, aspirasi, akun operator, dan audit log. Tabel `warga`, `berita`, dan `pengumuman` sudah dibuat.
 6. Buka `/api/health`. Setelah binding aktif, status database harus menunjukkan `connected`.
 
 Jangan membuat akun operator dengan password yang belum di-hash. Autentikasi, session cookie aman, pembatasan akses, validasi input, CSRF protection, rate limiting, dan audit log harus diselesaikan sebelum menerima data warga sungguhan.
@@ -60,5 +58,5 @@ File `migrations/0001_initial_schema.sql` menyiapkan tabel layanan, pengajuan, d
 
 ## Keamanan dan status
 - Dashboard operator saat ini masih demonstrasi UI dan belum memiliki autentikasi.
-- Migration berisi struktur database; belum berarti database sudah dibuat atau terhubung.
+- Tabel awal warga, berita, dan pengumuman sudah dibuat melalui D1 Console; tabel tambahan disediakan pada migration 0002.
 - Jangan masukkan NIK, KK, kata sandi, atau dokumen asli sampai autentikasi dan keamanan backend selesai diuji.
