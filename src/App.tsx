@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { OperatorGate, OperatorLogin, OperatorSetup } from './OperatorAuth'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import {
   ArrowRight, ArrowUpRight, Bell, CalendarDays, CheckCircle2, ChevronRight,
