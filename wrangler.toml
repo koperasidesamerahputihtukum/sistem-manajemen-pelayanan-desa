@@ -1,3 +1,8 @@
 name = "sip-desa-preview"
 compatibility_date = "2027-01-01"
 pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sip-desa-db"
+database_id = "379199cc-f424-417f-bb89-032ca5786aad"
