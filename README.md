@@ -1,12 +1,13 @@
 # SIP Desa — Sistem Informasi dan Pelayanan Desa
 
-Portal informasi publik dan pelayanan administrasi desa. Versi ini adalah **preview UI** dengan data contoh; belum untuk menyimpan data warga sebenarnya.
+Portal informasi publik dan pelayanan administrasi desa. Tampilan publik tersedia sebagai preview. Fitur transaksi dan pengelolaan data baru dapat digunakan setelah D1, autentikasi operator, dan penyimpanan dokumen dikonfigurasi.
 
 ## Stack
 - React + TypeScript + Vite
-- Tailwind CSS
-- Cloudflare Workers Static Assets
-- Cloudflare D1 dan R2 akan ditambahkan pada tahap backend
+- Cloudflare Pages
+- Cloudflare Pages Functions
+- Cloudflare D1 (database)
+- Cloudflare R2 (tahap penyimpanan dokumen)
 
 ## Development
 ```bash
@@ -14,24 +15,38 @@ npm install
 npm run dev
 ```
 
-## Build dan preview lokal
+## Build dan preview
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploy ke Cloudflare
-1. Hubungkan repository ini di Cloudflare Workers & Pages.
-2. Pilih deploy dari Git / Workers Builds.
-3. Build command: `npm run build`
-4. Deploy command: `npx wrangler deploy`
-5. Gunakan konfigurasi `wrangler.jsonc` di root.
-
-Untuk deploy manual:
+Untuk menjalankan Pages Functions secara lokal setelah build:
 ```bash
-npx wrangler login
-npm run deploy
+npm run pages:dev
 ```
+
+## Cloudflare Pages
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Production branch: `main`
+
+Pages Functions berada di folder `functions/` dan otomatis dipublikasikan bersama Pages. Endpoint pemeriksaan backend: `/api/health`.
+
+## Menyiapkan database D1
+1. Di Cloudflare Dashboard buka **Storage & databases → D1 SQL Database** (nama menu dapat sedikit berbeda).
+2. Buat database, misalnya `sip-desa-db`.
+3. Buka Pages project → **Settings → Functions → D1 database bindings**.
+4. Tambahkan binding dengan variable name **DB** dan pilih database yang baru dibuat.
+5. Jalankan migration dari root repository:
+   `npx wrangler d1 migrations apply sip-desa-db --remote`
+   Jika belum menggunakan direktori migrations bawaan Wrangler, jalankan SQL di `migrations/0001_initial_schema.sql` melalui D1 Console.
+6. Buka `/api/health`. Setelah binding aktif, status database harus menunjukkan `connected`.
+
+Jangan membuat akun operator dengan password yang belum di-hash. Autentikasi, session cookie aman, pembatasan akses, validasi input, CSRF protection, rate limiting, dan audit log harus diselesaikan sebelum menerima data warga sungguhan.
+
+## Skema database awal
+File `migrations/0001_initial_schema.sql` menyiapkan tabel layanan, pengajuan, dokumen, berita, pengumuman, aspirasi, akun operator, dan audit log.
 
 ## Rute preview
 - `/` — beranda publik
@@ -39,12 +54,11 @@ npm run deploy
 - `/berita` — berita
 - `/pengumuman` — pengumuman
 - `/pelayanan` — katalog layanan
-- `/aspirasi` — informasi aspirasi
+- `/aspirasi` — aspirasi
 - `/masuk` — tampilan masuk warga (belum aktif)
-- `/operator` — dashboard operator (data simulasi)
+- `/operator` — dashboard operator (masih data simulasi)
 
-## Status keamanan
-- Dashboard operator dan login pada versi ini **hanya demonstrasi antarmuka**.
-- Belum ada autentikasi, database, penyimpanan dokumen, maupun API pelayanan.
-- Jangan masukkan NIK, KK, kata sandi, atau dokumen asli.
-- D1, R2, autentikasi aman, audit log, pembatasan akses, dan backup wajib ditambahkan sebelum penggunaan nyata.
+## Keamanan dan status
+- Dashboard operator saat ini masih demonstrasi UI dan belum memiliki autentikasi.
+- Migration berisi struktur database; belum berarti database sudah dibuat atau terhubung.
+- Jangan masukkan NIK, KK, kata sandi, atau dokumen asli sampai autentikasi dan keamanan backend selesai diuji.
