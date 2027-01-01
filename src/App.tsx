@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import {
   ArrowRight, ArrowUpRight, Bell, CalendarDays, CheckCircle2, ChevronRight,
   Clock3, FileCheck2, FileText, Flower2, Globe2, HandHeart, House,
-  LayoutDashboard, Menu, MessageCircle, Newspaper, Search, ShieldCheck,
+  LayoutDashboard, Menu, MessageCircle, Newspaper, ShieldCheck,
   Sprout, Users, X
 } from 'lucide-react'
 
