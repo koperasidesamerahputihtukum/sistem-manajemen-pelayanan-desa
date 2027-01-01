@@ -76,6 +76,6 @@ function Operator() {
 
 export default function App() {
  const location=useLocation()
- const isOperator=location.pathname==='/operator'
- return <>{!isOperator&&<Header/>}<Routes><Route path="/" element={<Home/>}/><Route path="/profil" element={<InfoPage type="profil"/>}/><Route path="/berita" element={<InfoPage type="berita"/>}/><Route path="/pengumuman" element={<InfoPage type="pengumuman"/>}/><Route path="/pelayanan" element={<InfoPage type="pelayanan"/>}/><Route path="/aspirasi" element={<InfoPage type="aspirasi"/>}/><Route path="/masuk" element={<Login/>}/><Route path="/operator" element={<Operator/>}/><Route path="*" element={<Home/>}/></Routes>{!isOperator&&location.pathname!=='/masuk'&&<Footer/>}</>
+ const isOperator=location.pathname.startsWith('/operator')
+ return <>{!isOperator&&<Header/>}<Routes><Route path="/" element={<Home/>}/><Route path="/profil" element={<InfoPage type="profil"/>}/><Route path="/berita" element={<InfoPage type="berita"/>}/><Route path="/pengumuman" element={<InfoPage type="pengumuman"/>}/><Route path="/pelayanan" element={<InfoPage type="pelayanan"/>}/><Route path="/aspirasi" element={<InfoPage type="aspirasi"/>}/><Route path="/masuk" element={<Login/>}/><Route path="/operator/masuk" element={<OperatorLogin/>}/><Route path="/operator/setup" element={<OperatorSetup/>}/><Route path="/operator" element={<OperatorGate><Operator/></OperatorGate>}/><Route path="*" element={<Home/>}/></Routes>{!isOperator&&location.pathname!=='/masuk'&&<Footer/>}</>
 }
