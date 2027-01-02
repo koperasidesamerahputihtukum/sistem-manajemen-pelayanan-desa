@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 
 type Row = { nik: string; nama: string; alamat: string; nomor_hp: string; valid: boolean; message: string }
+type Warga = { id: number; nik: string; nama: string; alamat: string | null; nomor_hp: string | null; created_at: string }
 
 function parseLine(line: string): string[] {
   const result: string[] = []
@@ -24,6 +25,18 @@ export default function WargaManager() {
   const [manual, setManual] = useState({ nik: '', nama: '', alamat: '', nomor_hp: '' })
   const [manualMessage, setManualMessage] = useState('')
   const [manualBusy, setManualBusy] = useState(false)
+  const [warga, setWarga] = useState<Warga[]>([])
+  const [listMessage, setListMessage] = useState('Memuat daftar warga...')
+  const loadWarga = async () => {
+    try {
+      const res = await fetch('/api/warga/list', { credentials: 'same-origin' })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Daftar warga gagal dimuat.')
+      setWarga(Array.isArray(data.warga) ? data.warga : [])
+      setListMessage('')
+    } catch (error) { setListMessage(error instanceof Error ? error.message : 'Daftar warga gagal dimuat.') }
+  }
+  useEffect(() => { void loadWarga() }, [])
 
   const downloadTemplate = () => {
     const blob = new Blob(['nik,nama,alamat,nomor_hp\\r\\n'], { type: 'text/csv;charset=utf-8;' })
@@ -80,6 +93,7 @@ export default function WargaManager() {
       if (!res.ok) throw new Error(data.error || 'Data warga gagal disimpan.')
       setManualMessage('Data warga berhasil ditambahkan.')
       setManual({ nik: '', nama: '', alamat: '', nomor_hp: '' })
+      await loadWarga()
     } catch (error) { setManualMessage(error instanceof Error ? error.message : 'Tidak dapat menyimpan data.') }
     finally { setManualBusy(false) }
   }
@@ -97,6 +111,13 @@ export default function WargaManager() {
         <button className="btn btn-dark" type="submit" disabled={manualBusy}>{manualBusy ? 'Menyimpan...' : 'Simpan data warga'}</button>
       </form>
       {manualMessage && <p className="warga-message" role="status">{manualMessage}</p>}
+    </section>
+    <section className="warga-import-section">
+      <h3>Daftar warga tersimpan</h3>
+      {listMessage && <p className="warga-message" role="status">{listMessage}</p>}
+      {!listMessage && warga.length === 0 && <p className="warga-help">Belum ada data warga yang tersimpan.</p>}
+      {warga.length > 0 && <div className="table-wrap"><table><thead><tr><th>NIK</th><th>NAMA</th><th>ALAMAT</th><th>NO. HP</th></tr></thead><tbody>{warga.map(item => <tr key={item.id}><td>{item.nik}</td><td>{item.nama}</td><td>{item.alamat || '-'}</td><td>{item.nomor_hp || '-'}</td></tr>)}</tbody></table></div>}
+      <button className="btn btn-outline" type="button" onClick={loadWarga}>Muat ulang daftar</button>
     </section>
     <div className="warga-import-section">
       <h3>Impor banyak data melalui CSV</h3>
