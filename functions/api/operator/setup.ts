@@ -25,7 +25,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return new Response(JSON.stringify({ ok: true, operator: { id, nama, email, peran: "admin" } }), { status: 201, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Set-Cookie": cookie } })
 } catch (error) {
     console.error("Setup operator gagal:", error)
-    const detail = error instanceof Error ? error.message : String(error)
-    return response({ error: "Diagnostik sementara: " + detail.slice(0, 300) }, 500)
+    return response({ error: "Pembuatan akun gagal. Silakan periksa konfigurasi server." }, 500)
   }
 }
