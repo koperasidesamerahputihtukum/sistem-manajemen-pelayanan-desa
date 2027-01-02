@@ -9,3 +9,31 @@
 .operator-auth-page{min-height:100vh;display:grid;place-items:center;background:#eff4ed;padding:28px}.operator-auth-card{width:min(440px,100%);background:#fff;border:1px solid #e4ebe2;border-radius:14px;padding:36px;box-shadow:0 15px 45px #153e2910}.operator-auth-card>.brand{margin-bottom:35px}.operator-auth-card h1{font:700 32px/1.2 Manrope;letter-spacing:-.04em;margin:12px 0}.operator-auth-card>p{font-size:11px;line-height:1.7;color:#7a887d;margin-bottom:22px}.operator-auth-card label{display:block;font-size:10px;font-weight:700;margin:15px 0;color:#405747}.operator-auth-card input{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid #dce5db;border-radius:7px;outline:none;font-size:11px}.operator-auth-card input:focus{border-color:#5b9569}.operator-auth-card button:disabled{opacity:.65;cursor:wait}.operator-auth-error{padding:11px;border-radius:7px;background:#fff0ee;color:#a33d32;font-size:10px;line-height:1.5;margin:12px 0}.operator-auth-loading{min-height:100vh;display:grid;place-items:center;background:#f6f8f5;color:#45634c;font-size:13px}.operator-auth-bar{height:38px;background:#eaf3e8;color:#315a3b;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 25px;font-size:10px}.operator-auth-bar span{display:flex;align-items:center;gap:6px}.operator-auth-bar button{border:0;background:transparent;color:#28633b;font-size:10px;font-weight:700;cursor:pointer}@media(max-width:650px){.operator-auth-card{padding:26px 22px}.operator-auth-bar{padding:0 15px}}
 
 .warga-manager{display:flex;flex-direction:column;align-items:flex-start;gap:16px}.warga-manager .panel-head{width:100%;margin-bottom:0}.warga-help{font-size:11px;line-height:1.7;color:#718074;margin:0}.warga-upload{display:flex;flex-direction:column;gap:8px;width:min(460px,100%);font-size:11px;font-weight:700;color:#405747}.warga-upload input{font-size:11px;padding:12px;border:1px solid #dce5db;border-radius:7px;background:#fff}.warga-message{font-size:11px;line-height:1.7;color:#28633b;background:#edf5e9;padding:12px;border-radius:7px;max-width:100%;overflow-wrap:anywhere}.warga-manager .table-wrap{width:100%;max-height:420px;overflow:auto}.warga-manager button:disabled{opacity:.5;cursor:not-allowed}
+
+
+/* Data warga: form and import layout */
+.warga-manager{gap:22px;padding:clamp(18px,3vw,30px);border-radius:14px}
+.warga-manager .panel-head{padding-bottom:16px;border-bottom:1px solid #edf1ec}
+.warga-manager .panel-head h2{font-size:19px;letter-spacing:-.025em}
+.warga-manual,.warga-import-section{width:100%;min-width:0;background:#fbfcfa;border:1px solid #e7eee5;border-radius:12px;padding:clamp(16px,2.5vw,24px)}
+.warga-manual h3,.warga-import-section h3{font:700 14px/1.4 Manrope,sans-serif;color:#294b32;margin:0 0 7px}
+.warga-manual>.warga-help,.warga-import-section>.warga-help{margin-bottom:18px;max-width:680px}
+.warga-manual-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;max-width:850px}
+.warga-manual-form label{display:flex;flex-direction:column;gap:8px;min-width:0;color:#405747;font-size:11px;font-weight:700;letter-spacing:.01em}
+.warga-manual-form input{width:100%;min-width:0;box-sizing:border-box;margin:0;padding:12px 13px;border:1px solid #d8e2d6;border-radius:8px;background:#fff;color:#263c2c;font:500 12px Manrope,sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}
+.warga-manual-form input::placeholder{color:#a2ada3;font-weight:400}
+.warga-manual-form input:hover,.warga-upload input:hover{border-color:#a9bda9}
+.warga-manual-form input:focus,.warga-upload input:focus{border-color:#52845b;box-shadow:0 0 0 3px #52845b1c}
+.warga-manual-form button{grid-column:1/-1;justify-self:start;margin-top:3px;min-height:42px;padding:0 19px;border-radius:8px;font-size:11px}
+.warga-manager .btn-outline,.warga-manager .btn-dark{min-height:40px;padding:0 16px;border-radius:8px;font-size:11px;font-weight:700}
+.warga-upload{margin:16px 0;max-width:560px}
+.warga-upload input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px dashed #b9cbb8;border-radius:8px;background:#fff;color:#536a57}
+.warga-upload input::file-selector-button{margin-right:12px;padding:8px 11px;border:0;border-radius:6px;background:#edf5e9;color:#315f3b;font:700 10px Manrope,sans-serif;cursor:pointer}
+.warga-manager .table-wrap{border:1px solid #e8eee7;border-radius:9px;background:white}
+.warga-manager table{min-width:650px}
+.warga-manager th{position:sticky;top:0;background:#f7faf6;z-index:1}
+.warga-manager td,.warga-manager th{padding:12px 13px;font-size:10px}
+.warga-manager .warga-message{margin:4px 0;padding:12px 14px;border:1px solid #dcebd9;border-radius:8px;background:#f0f7ed;color:#315e3b}
+.warga-import-section>.warga-help:last-child{margin-top:12px}
+.warga-manager button:focus-visible{outline:3px solid #80a987;outline-offset:3px}
+@media(max-width:650px){.warga-manager{padding:15px;gap:15px}.warga-manual,.warga-import-section{padding:16px 13px}.warga-manual-form{grid-template-columns:1fr;gap:13px}.warga-manual-form button{grid-column:1;justify-self:stretch;width:100%}.warga-manager .panel-head h2{font-size:17px}.warga-manager .btn-outline,.warga-manager .btn-dark{width:100%}.warga-upload{width:100%}.warga-manager td,.warga-manager th{padding:10px;font-size:9px}}
