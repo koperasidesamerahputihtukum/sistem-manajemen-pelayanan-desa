@@ -37,3 +37,35 @@
 .warga-import-section>.warga-help:last-child{margin-top:12px}
 .warga-manager button:focus-visible{outline:3px solid #80a987;outline-offset:3px}
 @media(max-width:650px){.warga-manager{padding:15px;gap:15px}.warga-manual,.warga-import-section{padding:16px 13px}.warga-manual-form{grid-template-columns:1fr;gap:13px}.warga-manual-form button{grid-column:1;justify-self:stretch;width:100%}.warga-manager .panel-head h2{font-size:17px}.warga-manager .btn-outline,.warga-manager .btn-dark{width:100%}.warga-upload{width:100%}.warga-manager td,.warga-manager th{padding:10px;font-size:9px}}
+
+/* Modul pelayanan surat */
+.service-public{display:flex;flex-direction:column;gap:28px}
+.service-public .service-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.service-public .catalog-card{min-width:0}
+.service-choose{border:0;background:none;padding:0;font:700 11px 'DM Sans',sans-serif;cursor:pointer;color:#23633b}
+.service-apply{padding:clamp(20px,3vw,32px);border-radius:13px}
+.service-apply h2{font:700 23px Manrope,sans-serif;margin:10px 0}
+.service-form,.service-admin-form{display:grid;gap:15px;max-width:760px;margin-top:20px}
+.service-form label,.service-admin-form label,.request-controls label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:700;color:#405747}
+.service-form input,.service-form select,.service-form textarea,.service-admin-form input,.service-admin-form textarea,.request-controls select,.request-controls textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #d8e2d6;border-radius:8px;background:#fff;color:#263c2c;font:500 12px 'DM Sans',sans-serif;outline:none}
+.service-form input:focus,.service-form select:focus,.service-form textarea:focus,.service-admin-form input:focus,.service-admin-form textarea:focus,.request-controls select:focus,.request-controls textarea:focus{border-color:#52845b;box-shadow:0 0 0 3px #52845b1c}
+.service-form button,.service-admin-form button{justify-self:start}
+.service-success{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding:16px;border:1px solid #cfe4c8;background:#f0f7ed;border-radius:9px;color:#285a35;font-size:12px}
+.service-success span{font-weight:800;letter-spacing:.04em}
+.service-success small{line-height:1.6}
+.service-manager{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:25px}
+.service-manager .panel-head{width:100%;margin:0;padding-bottom:15px;border-bottom:1px solid #edf1ec}
+.service-manager .panel-head h2{font:700 20px Manrope,sans-serif;margin-top:5px}
+.service-admin-form,.service-admin-list{width:100%;padding:20px;background:#fbfcfa;border:1px solid #e7eee5;border-radius:11px;margin:0}
+.service-admin-form h3,.service-admin-list h3{font:700 14px Manrope,sans-serif;color:#294b32;margin:0 0 14px}
+.service-admin-list{display:flex;flex-direction:column;gap:13px}
+.service-admin-row{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:14px;background:white;border:1px solid #e9eee8;border-radius:8px}
+.service-admin-row b{font-size:12px}.service-admin-row p,.service-admin-row small{display:block;margin:6px 0 0;color:#718074;font-size:10px;line-height:1.6}
+.request-card{padding:16px;background:#fff;border:1px solid #e5ece3;border-radius:10px}
+.request-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.request-top>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.request-top b{font-size:12px;color:#235335}.request-top span{font-size:11px;font-weight:700}.request-top small{font-size:9px;color:#879389}
+.request-card>p{font-size:11px;line-height:1.7;color:#5f6e62;overflow-wrap:anywhere}
+.request-controls{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(180px,1.3fr) auto;gap:12px;align-items:end}
+.request-controls button{min-height:39px;padding:0 13px;font-size:10px}
+@media(max-width:760px){.service-public .service-catalog{grid-template-columns:1fr}.request-controls{grid-template-columns:1fr}.request-controls button{width:100%}.service-admin-form,.service-admin-list{padding:15px}.service-apply{padding:18px}}
