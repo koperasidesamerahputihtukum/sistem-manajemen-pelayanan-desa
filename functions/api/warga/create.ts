@@ -21,7 +21,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const alamat = typeof data.alamat === 'string' ? data.alamat.trim() : ''
   const nomorHp = typeof data.nomor_hp === 'string' ? data.nomor_hp.trim() : ''
 
-  if (!/^\\d{16}$/.test(nik)) return response({ error: 'NIK harus terdiri dari tepat 16 angka.' }, 400)
+  if (!/^\d{16}$/.test(nik)) return response({ error: 'NIK harus terdiri dari tepat 16 angka.' }, 400)
   if (!nama) return response({ error: 'Nama wajib diisi.' }, 400)
   if (nama.length > 150 || alamat.length > 500 || nomorHp.length > 30) return response({ error: 'Panjang salah satu kolom melebihi batas.' }, 400)
 
