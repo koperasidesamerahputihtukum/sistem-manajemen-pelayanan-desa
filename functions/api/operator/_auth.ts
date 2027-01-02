@@ -9,7 +9,7 @@ export interface Env {
 }
 export interface OperatorSession { sub: number; email: string; role: string; exp: number }
 
-const ITERATIONS = 310000
+const ITERATIONS = 100000
 const COOKIE_NAME = "sip_operator_session"
 const encoder = new TextEncoder()
 const toBase64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "")
