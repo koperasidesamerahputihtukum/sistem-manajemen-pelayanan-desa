@@ -81,6 +81,7 @@ export default function WargaManager() {
       setMessage(`Selesai. ${data.inserted} data berhasil ditambahkan; ${data.skipped} baris dilewati.${data.issues?.length ? ' ' + data.issues.join(' ') : ''}`)
       setRows([]); setFileName('')
       if (fileInput) fileInput.value = ''
+      await loadWarga()
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Tidak dapat mengunggah file.') }
     finally { setBusy(false) }
   }
