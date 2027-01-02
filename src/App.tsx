@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { OperatorGate, OperatorLogin, OperatorSetup } from './OperatorAuth'
 import WargaManager from './WargaManager'
 import ServiceManager, { PublicServices } from './ServiceManager'
+import DemoPortal from './DemoPortal'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import {
   ArrowRight, ArrowUpRight, Bell, CalendarDays, CheckCircle2, ChevronRight,
@@ -25,7 +26,7 @@ const services = [
 
 function Header() {
   const [open, setOpen] = useState(false)
-  const links = [['Beranda','/'],['Profil Desa','/profil'],['Berita','/berita'],['Pengumuman','/pengumuman'],['Pelayanan','/pelayanan']]
+  const links = [['Beranda','/'],['Profil Desa','/profil'],['Berita','/berita'],['Pengumuman','/pengumuman'],['Pelayanan','/pelayanan'],['Demo Warga','/demo/warga']]
   return <header className="site-header"><div className="container nav-wrap">
     <Link to="/" className="brand"><span className="brand-mark"><Flower2 size={23}/></span><span><b>DESA MAJU</b><small>INFORMASI & PELAYANAN</small></span></Link>
     <nav className={open ? 'nav-links open' : 'nav-links'}>{links.map(([label,to])=><NavLink key={to} to={to} onClick={()=>setOpen(false)}>{label}</NavLink>)}</nav>
@@ -67,7 +68,7 @@ function InfoPage({type}:{type:'profil'|'berita'|'pengumuman'|'pelayanan'|'aspir
 
 function Login() {
   const [email,setEmail]=useState('')
-  return <div className="login-page"><div className="login-card"><Link to="/" className="brand"><span className="brand-mark"><Flower2 size={23}/></span><span><b>DESA MAJU</b><small>PORTAL WARGA</small></span></Link><span className="eyebrow">AREA WARGA</span><h1>Selamat datang<br/>kembali.</h1><p>Masuk untuk memantau dan mengakses layanan administrasi desa.</p><label>Alamat email atau NIK<input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Masukkan email atau NIK" /></label><label>Kata sandi<input type="password" placeholder="Masukkan kata sandi" /></label><button className="btn btn-dark login-submit" onClick={()=>alert('Login belum diaktifkan pada preview. Backend autentikasi akan dibangun pada tahap berikutnya.')}>Masuk <ArrowRight size={16}/></button><span className="preview-warning">Mode preview: autentikasi belum aktif. Jangan gunakan NIK atau kata sandi asli.</span><Link to="/" className="back-link">← Kembali ke website</Link></div></div>
+  return <div className="login-page"><div className="login-card"><Link to="/" className="brand"><span className="brand-mark"><Flower2 size={23}/></span><span><b>DESA MAJU</b><small>PORTAL WARGA</small></span></Link><span className="eyebrow">AREA WARGA</span><h1>Selamat datang<br/>kembali.</h1><p>Masuk untuk memantau dan mengakses layanan administrasi desa.</p><label>Alamat email atau NIK<input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Masukkan email atau NIK" /></label><label>Kata sandi<input type="password" placeholder="Masukkan kata sandi" /></label><Link className="btn btn-dark login-submit" to="/demo/warga">Masuk ke demo warga <ArrowRight size={16}/></Link><Link className="back-link" to="/demo/admin">Buka dashboard admin demo →</Link><span className="preview-warning">Mode preview: autentikasi belum aktif. Jangan gunakan NIK atau kata sandi asli.</span><Link to="/" className="back-link">← Kembali ke website</Link></div></div>
 }
 
 function Operator() {
@@ -80,5 +81,5 @@ function Operator() {
 export default function App() {
  const location=useLocation()
  const isOperator=location.pathname.startsWith('/operator')
- return <>{!isOperator&&<Header/>}<Routes><Route path="/" element={<Home/>}/><Route path="/profil" element={<InfoPage type="profil"/>}/><Route path="/berita" element={<InfoPage type="berita"/>}/><Route path="/pengumuman" element={<InfoPage type="pengumuman"/>}/><Route path="/pelayanan" element={<InfoPage type="pelayanan"/>}/><Route path="/aspirasi" element={<InfoPage type="aspirasi"/>}/><Route path="/masuk" element={<Login/>}/><Route path="/operator/masuk" element={<OperatorLogin/>}/><Route path="/operator/setup" element={<OperatorSetup/>}/><Route path="/operator" element={<OperatorGate><Operator/></OperatorGate>}/><Route path="*" element={<Home/>}/></Routes>{!isOperator&&location.pathname!=='/masuk'&&<Footer/>}</>
+ return <>{!isOperator&&<Header/>}<Routes><Route path="/" element={<Home/>}/><Route path="/profil" element={<InfoPage type="profil"/>}/><Route path="/berita" element={<InfoPage type="berita"/>}/><Route path="/pengumuman" element={<InfoPage type="pengumuman"/>}/><Route path="/pelayanan" element={<InfoPage type="pelayanan"/>}/><Route path="/aspirasi" element={<InfoPage type="aspirasi"/>}/><Route path="/masuk" element={<Login/>}/><Route path="/demo/warga" element={<DemoPortal role="warga"/>}/><Route path="/demo/admin" element={<DemoPortal role="admin"/>}/><Route path="/operator/masuk" element={<OperatorLogin/>}/><Route path="/operator/setup" element={<OperatorSetup/>}/><Route path="/operator" element={<OperatorGate><Operator/></OperatorGate>}/><Route path="*" element={<Home/>}/></Routes>{!isOperator&&location.pathname!=='/masuk'&&<Footer/>}</>
 }
