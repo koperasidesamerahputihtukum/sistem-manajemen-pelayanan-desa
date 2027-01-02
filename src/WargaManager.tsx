@@ -36,8 +36,8 @@ export default function WargaManager() {
     if (!file) return
     if (!file.name.toLowerCase().endsWith('.csv')) { setMessage('Pilih file CSV. File Excel dapat disimpan melalui menu Save As → CSV UTF-8.'); return }
     if (file.size > 1_000_000) { setMessage('Ukuran file maksimal 1 MB.'); return }
-    const text = (await file.text()).replace(/^\\uFEFF/, '')
-    const lines = text.split(/\\r?\\n/).filter(line => line.trim() !== '')
+    const text = (await file.text()).replace(/^\uFEFF/, '')
+    const lines = text.split(/\r?\n/).filter(line => line.trim() !== '')
     if (lines.length < 2) { setMessage('File belum berisi baris data.'); return }
     if (lines.length > 1001) { setMessage('Maksimal 1.000 baris data.'); return }
     const headers = parseLine(lines[0]).map(v => v.trim().toLowerCase())
@@ -48,7 +48,7 @@ export default function WargaManager() {
       const [nik='', nama='', alamat='', nomor_hp=''] = values.map(v => v.trim())
       let message = ''
       if (values.length !== 4) message = 'Jumlah kolom tidak sesuai'
-      else if (!/^\\d{16}$/.test(nik)) message = 'NIK harus 16 digit'
+      else if (!/^\d{16}$/.test(nik)) message = 'NIK harus 16 digit'
       else if (!nama) message = 'Nama wajib diisi'
       else if (seen.has(nik)) message = 'NIK duplikat dalam file'
       if (nik) seen.add(nik)
@@ -90,7 +90,7 @@ export default function WargaManager() {
       <h3>Input data warga secara manual</h3>
       <p className="warga-help">Isi formulir berikut untuk menambahkan satu warga.</p>
       <form onSubmit={saveManual} className="warga-manual-form">
-        <label>NIK (16 digit)<input inputMode="numeric" autoComplete="off" maxLength={16} pattern="[0-9]{16}" required value={manual.nik} onChange={e=>setManual({...manual,nik:e.target.value.replace(/\\D/g,'').slice(0,16)})} placeholder="Masukkan 16 digit NIK"/></label>
+        <label>NIK (16 digit)<input inputMode="numeric" autoComplete="off" maxLength={16} pattern="[0-9]{16}" required value={manual.nik} onChange={e=>setManual({...manual,nik:e.target.value.replace(/\D/g,'').slice(0,16)})} placeholder="Masukkan 16 digit NIK"/></label>
         <label>Nama lengkap<input required maxLength={150} value={manual.nama} onChange={e=>setManual({...manual,nama:e.target.value})} placeholder="Nama sesuai identitas"/></label>
         <label>Alamat (opsional)<input maxLength={500} value={manual.alamat} onChange={e=>setManual({...manual,alamat:e.target.value})} placeholder="Alamat warga"/></label>
         <label>Nomor HP (opsional)<input inputMode="tel" maxLength={30} value={manual.nomor_hp} onChange={e=>setManual({...manual,nomor_hp:e.target.value})} placeholder="Nomor telepon"/></label>
