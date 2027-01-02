@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 
 type Row = { nik: string; nama: string; alamat: string; nomor_hp: string; valid: boolean; message: string }
 
@@ -71,7 +71,7 @@ export default function WargaManager() {
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Tidak dapat mengunggah file.') }
     finally { setBusy(false) }
   }
-  const saveManual = async (event: React.FormEvent<HTMLFormElement>) => {
+  const saveManual = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setManualBusy(true); setManualMessage('')
     try {
