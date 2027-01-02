@@ -23,7 +23,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     if (!id) return response({ error: "Akun belum dapat dibuat." }, 500)
     const cookie = await setSessionCookie({ sub: id, email, role: "admin", exp: Math.floor(Date.now()/1000) + 28800 }, env.SESSION_SECRET)
     return new Response(JSON.stringify({ ok: true, operator: { id, nama, email, peran: "admin" } }), { status: 201, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Set-Cookie": cookie } })
-  } catch (error) {
-    return response({ error: "Pembuatan akun gagal. Periksa apakah email sudah digunakan." }, 400)
-  }
+} catch (error) {
+  console.error("Setup operator gagal:", error)
+  return response({ error: "Pembuatan akun gagal. Periksa log Cloudflare untuk mengetahui penyebabnya." }, 500)
+}
 }
