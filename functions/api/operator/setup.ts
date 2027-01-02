@@ -24,7 +24,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const cookie = await setSessionCookie({ sub: id, email, role: "admin", exp: Math.floor(Date.now()/1000) + 28800 }, env.SESSION_SECRET)
     return new Response(JSON.stringify({ ok: true, operator: { id, nama, email, peran: "admin" } }), { status: 201, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Set-Cookie": cookie } })
 } catch (error) {
-  console.error("Setup operator gagal:", error)
-  return response({ error: "Pembuatan akun gagal. Periksa log Cloudflare untuk mengetahui penyebabnya." }, 500)
-}
+    console.error("Setup operator gagal:", error)
+    const detail = error instanceof Error ? error.message : String(error)
+    return response({ error: "Diagnostik sementara: " + detail.slice(0, 300) }, 500)
+  }
 }
